@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4ade80;
+  --color-midnight: #020617;
+  --font-montserrat: var(--font-montserrat);
+  --font-inter: var(--font-inter);
+}
+
+:root {
+  --background: #020617;
+  --foreground: #ffffff;
+  --primary: #4ade80;
+  --secondary: #1e293b;
+  
+  --space-unit: clamp(1rem, 1vw + 0.5rem, 2rem);
+  --section-padding: clamp(4rem, 10vw + 2rem, 12rem);
+}
+
+@layer base {
+  body {
+    @apply bg-midnight text-white antialiased;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-primary { color: var(--primary); }
+  .bg-primary { background-color: var(--primary); }
+  .border-primary { border-color: var(--primary); }
+  
+  .glass-card {
+    @apply bg-black/40 backdrop-blur-3xl border border-white/5 shadow-2xl;
+  }
+  
+  .primary-glow {
+    box-shadow: 0 0 40px rgba(74, 222, 128, 0.15);
+  }
+
+  .btn-premium {
+    @apply px-10 py-4 bg-primary text-black font-black uppercase tracking-[0.2em] text-xs rounded-lg;
+    transition: all 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+  }
+  .btn-premium:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 40px rgba(74, 222, 128, 0.5);
+  }
+  .btn-premium:active {
+    transform: scale(0.95);
+  }
+
+  .bg-grid {
+    background-image: 
+      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Manual Animation System - SNAPPY PRO PACE */
+  .reveal {
+    opacity: 0;
+    transition: all 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+  }
+
+  .fade-up {
+    transform: translateY(20px);
+  }
+  .reveal.is-visible.fade-up {
+    transform: translateY(0);
+  }
+
+  .fade-in {
+    transform: scale(0.97);
+  }
+  .reveal.is-visible.fade-in {
+    transform: scale(1);
+  }
+
+  .stagger-1 { transition-delay: 0.05s; }
+  .stagger-2 { transition-delay: 0.1s; }
+  .stagger-3 { transition-delay: 0.15s; }
+  .stagger-4 { transition-delay: 0.2s; }
+  .stagger-5 { transition-delay: 0.25s; }
+}
